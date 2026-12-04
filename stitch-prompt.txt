@@ -1,34 +1,86 @@
-INSTRUCTION TO THE AI:
-You have my project files PROJECT_SPEC.md, PROJECT_STRUCTURE_02.md and AUTHENTICATION.md.
-Read them and write a single prompt for Google Stitch that designs the mobile screens of the StudyBuddy app.
-Rules: include only screens and flows that exist in these specs, invent no features, use Mobile as the device type, and define one consistent design system shared by all screens.
+# StudyBuddy AI — Stitch Prompt
 
-   STITCH PROMPT PRODUCED BY THE AI:
-   Design a complete mobile UI for StudyBuddy, a student productivity app. Device type: Mobile. Create the screens and connect the user flows described below. Use only the screens, features, and flows specified here; do not add features, screens, or social sign-in.
+## 1. Instruction given to the AI
 
-DESIGN SYSTEM
-Use one consistent design system across every screen: a calm, focused, student-friendly visual style; warm off-white backgrounds; deep navy text; a restrained teal primary color for actions and progress; and soft, coordinated accent colors for subject cards. Use readable typography, clear hierarchy, generous spacing, rounded cards and input fields, and accessible contrast. Keep buttons, fields, cards, icons, status messages, and navigation consistent throughout. Adapt layouts for mobile with touch-friendly controls and scrollable content.
+Read `specs/00_project_overview.md` in my existing StudyBuddy Flutter project. Use that file as the source of truth for the app's features and user flows.
 
-SCREENS AND FLOWS
+Generate a complete, ready-to-paste prompt for Google Stitch to design the StudyBuddy mobile app.
 
-Authentication:
-1. Login: email and password fields, validation, sign-in action, links to sign-up and password reset, plus clear loading and error states.
-2. Sign-up: name, email, password, and password-confirmation fields; validation; registration action; and a link to login. After successful registration, continue to profile setup and then the dashboard.
-3. Password reset: email field, send-reset-email action, success confirmation, error state, and link back to login.
-4. Profile: display or collect profile information and provide sign-out. Signing out returns to login. On app start, route signed-in users to the dashboard and signed-out users to login.
+Requirements:
+- Include at least five screens based only on the existing specifications.
+- Cover authentication, subjects and notes, quiz preparation, quiz questions, results and mistake review, and AI quiz generation from course notes.
+- Keep all screens consistent in one mobile design system.
+- Use simple, beginner-friendly navigation and clear labels.
+- Do not invent features that are absent from the specification.
+- Describe each screen's purpose, layout, components, and navigation.
+- Return the final Stitch prompt separately so I can paste it into Google Stitch.
 
-Main app:
-5. Dashboard: show a subject overview, study progress summary, quick access to notes, and recent quizzes.
-6. Subject list: display subject cards and allow navigation to subject details and subject creation/editing.
-7. Subject detail: show the subject’s topics, recent notes, and related quizzes.
-8. Add/edit subject: fields for subject name, color, and description.
-9. Notes: searchable and filterable notes list, with sorting and a way to pin important notes; allow creating a note and opening a note for details or editing.
-10. Add/edit note: support a title, description, subject association, and tags. Note categories may be included only as optional organization.
-11. Note detail: display the note content and provide the specified edit and delete actions.
-12. Quiz list: show quizzes organized by subject and allow selecting a quiz or creating/editing one.
-13. Add/edit quiz: support quiz questions, multiple-choice answers, and difficulty (easy, medium, hard); include the optional question-timer setting.
-14. Quiz: let the user select a subject, start a quiz, answer multiple-choice questions, and finish the attempt.
-15. Results: show the calculated score and allow reviewing incorrect answers. The quiz feature also tracks previous attempts.
-16. Settings: provide the settings screen without inventing specific settings or options.
+## 2. Prompt produced by the AI
 
-Connect only these screens using the described navigation: authentication to profile setup and dashboard; dashboard to subjects, notes, and quizzes; subject details to related notes and quizzes; quiz selection to quiz attempt and results; and sign-out back to login. Use navigation controls that fit the mobile layout and lead only to the listed screens. Do not create onboarding, social sign-in, or other unlisted screens or capabilities.
+Design **StudyBuddy**, a student-focused mobile application built with Flutter for organizing courses and preparing for exams.
+
+### Design direction
+
+Create a modern, clean, friendly educational app. Use a consistent mobile-first design system across every screen.
+
+- Device: mobile smartphone.
+- Color palette: navy blue, medium blue, white, and light blue-gray backgrounds.
+- Typography: clear, readable sans-serif fonts.
+- Components: rounded cards, simple icons, readable form fields, clear buttons, and consistent spacing.
+- Navigation: simple and intuitive for students.
+- Accessibility: readable text, sufficient contrast, and clearly distinguishable actions.
+- Keep the interface realistic and practical to implement in Flutter.
+
+### Screens to design
+
+**Screen 1 — Login**
+
+Provide email and password fields, a Login button, a link to Sign Up, and a Forgot Password link. Include the StudyBuddy name and a welcoming heading.
+
+**Screen 2 — Sign Up**
+
+Provide the fields required to register an account, a Create Account button, and a link back to Login. Keep the layout consistent with the Login screen.
+
+**Screen 3 — Forgot Password**
+
+Provide an email field and a button to request a password reset. Include a clear way to return to Login.
+
+**Screen 4 — Subjects**
+
+Display the student's subjects in organized cards or a list. Include an Add Subject action. Selecting a subject opens its notes.
+
+**Screen 5 — Subject Notes**
+
+Show the selected subject's notes. Provide actions to add a note, open a note for studying, edit a note, and delete a note. Keep note titles and content easy to read.
+
+**Screen 6 — Quiz Preparation**
+
+Allow the student to choose a subject and start a quiz for exam preparation. Include a separate, clearly labeled action to generate a quiz from course notes using AI.
+
+**Screen 7 — Quiz Question**
+
+Display one quiz question with answer options, clear selection states, and an action to proceed through the quiz. Keep the question and answers visually distinct.
+
+**Screen 8 — Quiz Results and Mistake Review**
+
+Display the final score, correct answers, and the questions answered incorrectly. Allow the student to review mistakes and understand which answers were correct.
+
+**Screen 9 — AI Quiz Generation**
+
+Provide a simple flow for generating quiz questions from the student's existing course notes. Make it clear that the notes are the source material for the generated quiz. Include a Generate Quiz action and a way to proceed to the quiz questions.
+
+### User flows
+
+- Authentication: Login ↔ Sign Up; Forgot Password → password-reset request.
+- Subjects and notes: Subjects → select subject → view notes → add, edit, or delete a note.
+- Quiz preparation: Choose subject → answer quiz questions → view score → review mistakes.
+- AI quiz: Open AI quiz generation → use course notes → generate questions → answer questions → view results.
+
+### Important constraints
+
+- Do not add social feeds, leaderboards, subscriptions, chat features, or unrelated functionality.
+- Do not invent additional backend capabilities.
+- Use the same colors, typography, buttons, cards, and spacing across every screen.
+- Keep all designs suitable for implementation in the existing Flutter project.
+- Generate at least five distinct screens and ensure the complete design covers the specified features.
+- Use realistic example text only as placeholder content, not as additional application requirements.

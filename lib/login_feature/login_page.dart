@@ -16,27 +16,41 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             children: [
               const FlutterLogo(),
-              TextFormField(
-                decoration: InputDecoration(
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Colors.black),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Colors.black),
-                  ),
-                  errorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
-                    borderSide: BorderSide(color: Colors.red),
-                  ),
-                  labelText: 'username',
-                  labelStyle: TextStyle(color: Colors.black),
-                ),
-              ),
+              CustomInput(),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class CustomInput extends StatelessWidget {
+  const CustomInput({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      decoration: InputDecoration(
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: Colors.black),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: Colors.black),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: Colors.red),
+        ),
+        labelText: 'username',
+        labelStyle: TextStyle(color: Colors.black),
+        hintText: 'youremail@gmail.com',
+        hintStyle: TextStyle(color: Colors.grey),
+        prefixIcon: Icon(Icons.email)
       ),
     );
   }
