@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/primary_button.dart';
 import '../../domain/entities/app_user.dart';
 import '../cubit/profile_cubit.dart';
 import '../cubit/profile_state.dart';
 import 'auth_text_field.dart';
-import 'primary_button.dart';
 
 class ProfileView extends StatefulWidget {
   const ProfileView({super.key});

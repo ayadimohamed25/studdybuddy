@@ -5,6 +5,9 @@ import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/profile_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/notes/presentation/pages/note_editor_page.dart';
+import '../../features/notes/presentation/pages/notes_page.dart';
+import '../../features/subjects/presentation/pages/subjects_page.dart';
 import 'app_routes.dart';
 import 'auth_state_listenable.dart';
 
@@ -35,25 +38,30 @@ GoRouter createAppRouter(AuthStateListenable authState) {
         builder: (_, _) => const ForgotPasswordPage(),
       ),
       GoRoute(path: AppRoutes.profile, builder: (_, _) => const ProfilePage()),
-      // TODO(developer): replace each _PlaceholderPage with the real page as
-      // its feature spec is implemented.
       GoRoute(
         path: AppRoutes.subjects,
-        builder: (_, _) =>
-            const _PlaceholderPage('Subjects', showProfileAction: true),
+        builder: (_, _) => const SubjectsPage(),
         routes: [
           GoRoute(
             path: ':subjectId',
-            builder: (_, _) => const _PlaceholderPage('Subject notes'),
+            builder: (_, state) =>
+                NotesPage(subjectId: state.pathParameters['subjectId']!),
             routes: [
+              // Declared before ':noteId' so "new" is not read as an id.
               GoRoute(
                 path: 'notes/new',
-                builder: (_, _) => const _PlaceholderPage('New note'),
+                builder: (_, state) => NoteEditorPage(
+                  subjectId: state.pathParameters['subjectId']!,
+                ),
               ),
               GoRoute(
                 path: 'notes/:noteId',
-                builder: (_, _) => const _PlaceholderPage('Edit note'),
+                builder: (_, state) => NoteEditorPage(
+                  subjectId: state.pathParameters['subjectId']!,
+                  noteId: state.pathParameters['noteId'],
+                ),
                 routes: [
+                  // TODO(developer): replace with the study hub in F3.
                   GoRoute(
                     path: 'study',
                     builder: (_, _) => const _PlaceholderPage('Study hub'),
@@ -70,25 +78,14 @@ GoRouter createAppRouter(AuthStateListenable authState) {
 
 /// Temporary screen shown until the real page exists.
 class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage(this.title, {this.showProfileAction = false});
+  const _PlaceholderPage(this.title);
 
   final String title;
-  final bool showProfileAction;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(title),
-        actions: [
-          if (showProfileAction)
-            IconButton(
-              tooltip: 'Profile',
-              icon: const Icon(Icons.account_circle_outlined),
-              onPressed: () => context.push(AppRoutes.profile),
-            ),
-        ],
-      ),
+      appBar: AppBar(title: Text(title)),
       body: Center(child: Text(title)),
     );
   }

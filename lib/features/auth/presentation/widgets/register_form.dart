@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/widgets/primary_button.dart';
 import '../cubit/register_cubit.dart';
 import '../cubit/register_state.dart';
 import 'auth_layout.dart';
 import 'auth_text_field.dart';
-import 'primary_button.dart';
 
 class RegisterForm extends StatefulWidget {
   const RegisterForm({super.key});

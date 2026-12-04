@@ -9,17 +9,46 @@ import 'package:studdybuddy/core/router/auth_state_listenable.dart';
 import 'package:studdybuddy/features/auth/domain/entities/app_user.dart';
 import 'package:studdybuddy/features/auth/domain/usecases/sign_in.dart';
 import 'package:studdybuddy/features/auth/presentation/cubit/login_cubit.dart';
+import 'package:studdybuddy/features/subjects/domain/entities/subject.dart';
+import 'package:studdybuddy/features/subjects/domain/usecases/count_subject_notes.dart';
+import 'package:studdybuddy/features/subjects/domain/usecases/create_subject.dart';
+import 'package:studdybuddy/features/subjects/domain/usecases/delete_subject.dart';
+import 'package:studdybuddy/features/subjects/domain/usecases/rename_subject.dart';
+import 'package:studdybuddy/features/subjects/domain/usecases/watch_subjects.dart';
+import 'package:studdybuddy/features/subjects/presentation/cubit/subjects_cubit.dart';
 
 import '../../features/auth/helpers.dart';
 
 class MockSignIn extends Mock implements SignIn {}
+
+class MockWatchSubjects extends Mock implements WatchSubjects {}
+
+class MockCreateSubject extends Mock implements CreateSubject {}
+
+class MockRenameSubject extends Mock implements RenameSubject {}
+
+class MockDeleteSubject extends Mock implements DeleteSubject {}
+
+class MockCountSubjectNotes extends Mock implements CountSubjectNotes {}
 
 void main() {
   late StreamController<AppUser?> authState;
 
   setUp(() {
     authState = StreamController<AppUser?>.broadcast();
-    sl.registerFactory(() => LoginCubit(MockSignIn()));
+    final watchSubjects = MockWatchSubjects();
+    when(watchSubjects.call).thenAnswer((_) => Stream.value(const <Subject>[]));
+    sl
+      ..registerFactory(() => LoginCubit(MockSignIn()))
+      ..registerFactory(
+        () => SubjectsCubit(
+          watchSubjects,
+          MockCreateSubject(),
+          MockRenameSubject(),
+          MockDeleteSubject(),
+          MockCountSubjectNotes(),
+        ),
+      );
   });
 
   tearDown(() async {
