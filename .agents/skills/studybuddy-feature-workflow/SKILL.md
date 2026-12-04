@@ -10,7 +10,7 @@ Use this procedure whenever implementing or fixing a StudyBuddy feature.
 
 ## Step 1: Understand the request
 - Restate the requested feature in simple language.
-- Read `specs/00_project_overview.md` and inspect relevant existing files.
+- Read `docs/product/overview.md` and `docs/specs/` and inspect relevant existing files.
 - Identify which files may need to change.
 
 ## Step 2: Make a small plan
