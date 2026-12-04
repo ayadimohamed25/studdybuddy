@@ -13,12 +13,7 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Form(
-          child: Column(
-            children: [
-              const FlutterLogo(),
-              CustomInput(),
-            ],
-          ),
+          child: Column(children: [const FlutterLogo(), CustomInput()]),
         ),
       ),
     );
@@ -26,9 +21,7 @@ class _LoginPageState extends State<LoginPage> {
 }
 
 class CustomInput extends StatelessWidget {
-  const CustomInput({
-    super.key,
-  });
+  const CustomInput({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +43,7 @@ class CustomInput extends StatelessWidget {
         labelStyle: TextStyle(color: Colors.black),
         hintText: 'youremail@gmail.com',
         hintStyle: TextStyle(color: Colors.grey),
-        prefixIcon: Icon(Icons.email)
+        prefixIcon: Icon(Icons.email),
       ),
     );
   }
