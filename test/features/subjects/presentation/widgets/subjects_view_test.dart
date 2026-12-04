@@ -26,6 +26,17 @@ void main() {
     ),
   );
 
+  testWidgets('shows a progress indicator while loading', (tester) async {
+    when(
+      () => cubit.state,
+    ).thenReturn(const SubjectsState(status: SubjectsStatus.loading));
+
+    await pumpView(tester);
+
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing);
+  });
+
   testWidgets('the empty state shows the create button (AC1)', (tester) async {
     when(
       () => cubit.state,
