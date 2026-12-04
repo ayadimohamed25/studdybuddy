@@ -1,0 +1,34 @@
+INSTRUCTION TO THE AI:
+You have my project files PROJECT_SPEC.md, PROJECT_STRUCTURE_02.md and AUTHENTICATION.md.
+Read them and write a single prompt for Google Stitch that designs the mobile screens of the StudyBuddy app.
+Rules: include only screens and flows that exist in these specs, invent no features, use Mobile as the device type, and define one consistent design system shared by all screens.
+
+   STITCH PROMPT PRODUCED BY THE AI:
+   Design a complete mobile UI for StudyBuddy, a student productivity app. Device type: Mobile. Create the screens and connect the user flows described below. Use only the screens, features, and flows specified here; do not add features, screens, or social sign-in.
+
+DESIGN SYSTEM
+Use one consistent design system across every screen: a calm, focused, student-friendly visual style; warm off-white backgrounds; deep navy text; a restrained teal primary color for actions and progress; and soft, coordinated accent colors for subject cards. Use readable typography, clear hierarchy, generous spacing, rounded cards and input fields, and accessible contrast. Keep buttons, fields, cards, icons, status messages, and navigation consistent throughout. Adapt layouts for mobile with touch-friendly controls and scrollable content.
+
+SCREENS AND FLOWS
+
+Authentication:
+1. Login: email and password fields, validation, sign-in action, links to sign-up and password reset, plus clear loading and error states.
+2. Sign-up: name, email, password, and password-confirmation fields; validation; registration action; and a link to login. After successful registration, continue to profile setup and then the dashboard.
+3. Password reset: email field, send-reset-email action, success confirmation, error state, and link back to login.
+4. Profile: display or collect profile information and provide sign-out. Signing out returns to login. On app start, route signed-in users to the dashboard and signed-out users to login.
+
+Main app:
+5. Dashboard: show a subject overview, study progress summary, quick access to notes, and recent quizzes.
+6. Subject list: display subject cards and allow navigation to subject details and subject creation/editing.
+7. Subject detail: show the subject’s topics, recent notes, and related quizzes.
+8. Add/edit subject: fields for subject name, color, and description.
+9. Notes: searchable and filterable notes list, with sorting and a way to pin important notes; allow creating a note and opening a note for details or editing.
+10. Add/edit note: support a title, description, subject association, and tags. Note categories may be included only as optional organization.
+11. Note detail: display the note content and provide the specified edit and delete actions.
+12. Quiz list: show quizzes organized by subject and allow selecting a quiz or creating/editing one.
+13. Add/edit quiz: support quiz questions, multiple-choice answers, and difficulty (easy, medium, hard); include the optional question-timer setting.
+14. Quiz: let the user select a subject, start a quiz, answer multiple-choice questions, and finish the attempt.
+15. Results: show the calculated score and allow reviewing incorrect answers. The quiz feature also tracks previous attempts.
+16. Settings: provide the settings screen without inventing specific settings or options.
+
+Connect only these screens using the described navigation: authentication to profile setup and dashboard; dashboard to subjects, notes, and quizzes; subject details to related notes and quizzes; quiz selection to quiz attempt and results; and sign-out back to login. Use navigation controls that fit the mobile layout and lead only to the listed screens. Do not create onboarding, social sign-in, or other unlisted screens or capabilities.
