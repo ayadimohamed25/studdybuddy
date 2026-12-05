@@ -30,7 +30,7 @@ final tQuiz = [
   for (var i = 0; i < 5; i++)
     QuizQuestion(
       question: 'Question ${i + 1}?',
-      options: const ['A', 'B', 'C', 'D'],
+      options: const ['Alpha', 'Beta', 'Gamma', 'Delta'],
       correctIndex: i % 4,
       explanation: 'Because ${i + 1}.',
     ),
