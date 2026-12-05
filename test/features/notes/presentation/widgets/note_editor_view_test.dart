@@ -104,6 +104,43 @@ void main() {
     expect(find.byTooltip('Delete note'), findsOneWidget);
   });
 
+  testWidgets('a saved note has Study enabled and no save hint', (
+    tester,
+  ) async {
+    when(() => cubit.state).thenReturn(
+      const NoteEditorState(status: NoteEditorStatus.ready, isNew: false),
+    );
+
+    await pumpView(tester, noteId: 'n1');
+
+    final study = tester.widget<IconButton>(
+      find.widgetWithIcon(IconButton, Icons.auto_awesome_outlined),
+    );
+    expect(study.onPressed, isNotNull);
+    expect(find.text('Save your changes to use Study'), findsNothing);
+  });
+
+  testWidgets('unsaved changes disable Study and show a hint to save first', (
+    tester,
+  ) async {
+    when(() => cubit.state).thenReturn(
+      const NoteEditorState(
+        status: NoteEditorStatus.ready,
+        isNew: false,
+        title: 'Limits (edited)',
+        originalTitle: 'Limits',
+      ),
+    );
+
+    await pumpView(tester, noteId: 'n1');
+
+    final study = tester.widget<IconButton>(
+      find.widgetWithIcon(IconButton, Icons.auto_awesome_outlined),
+    );
+    expect(study.onPressed, isNull);
+    expect(find.text('Save your changes to use Study'), findsOneWidget);
+  });
+
   testWidgets('a title error shows under the title field (AC9)', (
     tester,
   ) async {

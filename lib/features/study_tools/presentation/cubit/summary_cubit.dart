@@ -28,8 +28,19 @@ class SummaryCubit extends Cubit<SummaryState> {
   }
 
   /// Generates a new summary and saves it on the note (AC3).
+  ///
+  /// If it fails, the previous summary (if any) stays on screen with the
+  /// error next to it: a failed *Regenerate* never hides a saved summary.
   Future<void> generate(Note note) async {
-    emit(const SummaryState(status: SummaryStatus.loading));
+    final previous = state;
+    emit(
+      SummaryState(
+        status: SummaryStatus.loading,
+        summary: previous.summary,
+        generatedAt: previous.generatedAt,
+        isStale: previous.isStale,
+      ),
+    );
     try {
       final summary = await _summarizeNote(note);
       if (isClosed) return;
@@ -45,6 +56,9 @@ class SummaryCubit extends Cubit<SummaryState> {
       emit(
         SummaryState(
           status: SummaryStatus.failure,
+          summary: previous.summary,
+          generatedAt: previous.generatedAt,
+          isStale: previous.isStale,
           errorMessage: failure.message,
         ),
       );

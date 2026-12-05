@@ -9,6 +9,8 @@ import '../../domain/validation/note_rules.dart';
 import '../cubit/note_editor_cubit.dart';
 import '../cubit/note_editor_state.dart';
 
+const String _saveToStudyHint = 'Save your changes to use Study';
+
 class NoteEditorView extends StatefulWidget {
   const NoteEditorView({required this.subjectId, super.key, this.noteId});
 
@@ -112,10 +114,12 @@ class _NoteEditorViewState extends State<NoteEditorView> {
               title: Text(state.isNew ? 'New note' : 'Edit note'),
               actions: [
                 if (editing && noteId != null) ...[
+                  // Study works on the saved note, so unsaved edits must be
+                  // saved first.
                   IconButton(
-                    tooltip: 'Study',
+                    tooltip: state.isDirty ? _saveToStudyHint : 'Study',
                     icon: const Icon(Icons.auto_awesome_outlined),
-                    onPressed: saving
+                    onPressed: saving || state.isDirty
                         ? null
                         : () => context.push(
                             AppRoutes.study(widget.subjectId, noteId),
@@ -196,6 +200,10 @@ class _NoteForm extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        if (!state.isNew && state.isDirty) ...[
+          const _SaveToStudyHint(),
+          const SizedBox(height: 12),
+        ],
         TextField(
           controller: title,
           enabled: enabled,
@@ -223,6 +231,29 @@ class _NoteForm extends StatelessWidget {
             labelText: 'Content',
             alignLabelWithHint: true,
             errorText: state.contentError,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Why *Study* is disabled: it works on the saved note (F2 AC12).
+class _SaveToStudyHint extends StatelessWidget {
+  const _SaveToStudyHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.secondary;
+    return Row(
+      children: [
+        Icon(Icons.info_outline, size: 18, color: color),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            _saveToStudyHint,
+            style: theme.textTheme.bodySmall?.copyWith(color: color),
           ),
         ),
       ],

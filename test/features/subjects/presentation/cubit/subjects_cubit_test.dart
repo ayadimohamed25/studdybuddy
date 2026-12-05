@@ -117,12 +117,93 @@ void main() {
     );
 
     blocTest<SubjectsCubit, SubjectsState>(
+      'emits an action error and keeps the list when create fails',
+      setUp: () => when(
+        () => createSubject(
+          name: any(named: 'name'),
+          colorValue: any(named: 'colorValue'),
+        ),
+      ).thenThrow(const ValidationFailure('Name is required')),
+      build: build,
+      seed: () => loaded,
+      act: (cubit) => cubit.create(name: ' ', colorValue: tColor),
+      expect: () => [
+        SubjectsState(
+          status: SubjectsStatus.success,
+          subjects: [tSubject],
+          actionError: 'Name is required',
+        ),
+      ],
+    );
+
+    blocTest<SubjectsCubit, SubjectsState>(
+      'rename calls RenameSubject and emits nothing (the stream updates)',
+      setUp: () => when(
+        () => renameSubject(subjectId: 's1', name: 'Calculus'),
+      ).thenAnswer((_) async {}),
+      build: build,
+      seed: () => loaded,
+      act: (cubit) => cubit.rename(subjectId: 's1', name: 'Calculus'),
+      expect: () => const <SubjectsState>[],
+      verify: (_) => verify(
+        () => renameSubject(subjectId: 's1', name: 'Calculus'),
+      ).called(1),
+    );
+
+    blocTest<SubjectsCubit, SubjectsState>(
+      'emits an action error and keeps the list when rename fails',
+      setUp: () => when(
+        () => renameSubject(
+          subjectId: any(named: 'subjectId'),
+          name: any(named: 'name'),
+        ),
+      ).thenThrow(const ValidationFailure('Name is required')),
+      build: build,
+      seed: () => loaded,
+      act: (cubit) => cubit.rename(subjectId: 's1', name: ' '),
+      expect: () => [
+        SubjectsState(
+          status: SubjectsStatus.success,
+          subjects: [tSubject],
+          actionError: 'Name is required',
+        ),
+      ],
+    );
+
+    blocTest<SubjectsCubit, SubjectsState>(
+      'delete calls DeleteSubject and emits nothing (the stream updates)',
+      setUp: () => when(() => deleteSubject('s1')).thenAnswer((_) async {}),
+      build: build,
+      seed: () => loaded,
+      act: (cubit) => cubit.delete('s1'),
+      expect: () => const <SubjectsState>[],
+      verify: (_) => verify(() => deleteSubject('s1')).called(1),
+    );
+
+    blocTest<SubjectsCubit, SubjectsState>(
       'countNotes returns the count',
       setUp: () =>
           when(() => countSubjectNotes('s1')).thenAnswer((_) async => 4),
       build: build,
       act: (cubit) async => expect(await cubit.countNotes('s1'), 4),
       expect: () => const <SubjectsState>[],
+    );
+
+    blocTest<SubjectsCubit, SubjectsState>(
+      'countNotes returns null and emits an action error when it fails',
+      setUp: () => when(
+        () => countSubjectNotes(any()),
+      ).thenThrow(const NetworkFailure('No connection. Try again.')),
+      build: build,
+      seed: () => loaded,
+      act: (cubit) async => expect(await cubit.countNotes('s1'), isNull),
+      expect: () => [
+        SubjectsState(
+          status: SubjectsStatus.success,
+          subjects: [tSubject],
+          actionError: 'No connection. Try again.',
+        ),
+      ],
     );
   });
 }

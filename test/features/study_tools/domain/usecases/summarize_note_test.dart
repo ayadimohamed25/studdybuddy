@@ -53,6 +53,19 @@ void main() {
     );
   });
 
+  test('rethrows the Failure when saving the summary fails', () async {
+    when(() => ai.summarize(tLongNote)).thenAnswer((_) async => tSummary);
+    when(
+      () => notes.updateSummary(
+        noteId: any(named: 'noteId'),
+        subjectId: any(named: 'subjectId'),
+        summary: any(named: 'summary'),
+      ),
+    ).thenThrow(const AuthFailure('You are signed out. Sign in again.'));
+
+    await expectLater(summarizeNote(tLongNote), throwsA(isA<AuthFailure>()));
+  });
+
   test('throws ValidationFailure for a short note, no AI call', () async {
     await expectLater(
       summarizeNote(tShortNote),

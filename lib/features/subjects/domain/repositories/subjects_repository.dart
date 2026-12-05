@@ -11,7 +11,8 @@ abstract interface class SubjectsRepository {
 
   Future<void> renameSubject({required String subjectId, required String name});
 
-  /// Deletes the subject and all its notes.
+  /// Deletes the subject and all its notes. Needs a connection: offline it
+  /// throws `NetworkFailure('Go online to delete a subject')`.
   Future<void> deleteSubject(String subjectId);
 
   /// Number of notes in the subject, for the delete confirmation.

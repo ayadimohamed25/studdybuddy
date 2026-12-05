@@ -198,6 +198,31 @@ void main() {
       verify(() => summary.generate(tLongNote)).called(1);
     });
 
+    testWidgets('a failed Regenerate keeps the summary and shows the error '
+        'with Retry next to it (AC4, AC11)', (tester) async {
+      showNote(tLongNote);
+      when(() => summary.state).thenReturn(
+        SummaryState(
+          status: SummaryStatus.failure,
+          summary: 'First point\nSecond point\nThird point',
+          generatedAt: DateTime(2026, 12, 1),
+          errorMessage: 'AI is busy right now. Try again later.',
+        ),
+      );
+      when(() => summary.generate(any())).thenAnswer((_) async {});
+
+      await pumpView(tester);
+
+      expect(find.text('First point'), findsOneWidget);
+      expect(find.textContaining('Generated'), findsOneWidget);
+      expect(
+        find.text('AI is busy right now. Try again later.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Retry'));
+      verify(() => summary.generate(tLongNote)).called(1);
+    });
+
     testWidgets('a summary shows bullets, date, Regenerate and the banner '
         '(AC4, AC5)', (tester) async {
       showNote(tLongNote);

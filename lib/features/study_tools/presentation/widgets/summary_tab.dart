@@ -35,11 +35,12 @@ class SummaryTab extends StatelessWidget {
         SummaryStatus.loading => const AiLoadingCard(
           label: 'Generating summary…',
         ),
-        SummaryStatus.failure => AiErrorCard(
+        // A failed Regenerate keeps the previous summary on screen.
+        SummaryStatus.failure when !state.hasSummary => AiErrorCard(
           message: state.errorMessage ?? '',
           onRetry: () => cubit.generate(note),
         ),
-        SummaryStatus.success => _SummaryResult(
+        SummaryStatus.success || SummaryStatus.failure => _SummaryResult(
           state: state,
           canUseAi: canUseAi,
           onRegenerate: () => cubit.generate(note),
@@ -64,8 +65,13 @@ class _SummaryResult extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final generatedAt = state.generatedAt;
+    final errorMessage = state.errorMessage;
     return StudyTabBody(
       children: [
+        if (state.status == SummaryStatus.failure && errorMessage != null) ...[
+          _RegenerateErrorBanner(message: errorMessage, onRetry: onRegenerate),
+          const SizedBox(height: 16),
+        ],
         if (state.isStale) ...[
           const _StaleBanner(),
           const SizedBox(height: 16),
@@ -128,6 +134,43 @@ class _GeneratedDate extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Regenerate failed: the error and *Retry*, above the kept summary (AC11).
+class _RegenerateErrorBanner extends StatelessWidget {
+  const _RegenerateErrorBanner({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final onError = theme.colorScheme.onErrorContainer;
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.errorContainer,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.error_outline, size: 20, color: onError),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                message,
+                style: theme.textTheme.bodyMedium?.copyWith(color: onError),
+              ),
+            ),
+            TextButton(onPressed: onRetry, child: const Text('Retry')),
+          ],
+        ),
+      ),
     );
   }
 }

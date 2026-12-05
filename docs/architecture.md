@@ -172,8 +172,10 @@ Deleting a subject deletes its notes first (batched in the repository: the clien
 
 Add with `flutter pub add` (no pinned versions in docs; the lockfile pins them):
 
-- runtime: `firebase_core`, `firebase_auth`, `cloud_firestore`, `firebase_ai`, `firebase_app_check`, `flutter_bloc`, `equatable`, `get_it`, `go_router`
+- runtime: `firebase_core`, `firebase_auth`, `cloud_firestore`, `firebase_ai`, `firebase_app_check`, `flutter_bloc`, `equatable`, `get_it`, `go_router`, `google_fonts`
 - dev: `bloc_test`, `mocktail`
+
+Fonts (DESIGN.md): Inter and Plus Jakarta Sans are bundled in `assets/google_fonts/` (declared under `flutter: assets:` in `pubspec.yaml`, with their OFL licenses registered in `main.dart`). `main.dart` sets `GoogleFonts.config.allowRuntimeFetching = false`, so `google_fonts` only reads the bundled files and never downloads fonts.
 
 ## 10. What we deliberately don't do
 

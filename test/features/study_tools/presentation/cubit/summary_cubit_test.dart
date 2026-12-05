@@ -54,6 +54,56 @@ void main() {
       ],
     );
 
+    final saved = SummaryState(
+      status: SummaryStatus.success,
+      summary: tSummary,
+      generatedAt: DateTime(2026, 12, 1),
+      isStale: true,
+    );
+
+    blocTest<SummaryCubit, SummaryState>(
+      'a failed Regenerate keeps the previous summary and date, plus the error',
+      setUp: () => when(
+        () => summarizeNote(any()),
+      ).thenThrow(const AiFailure("AI couldn't generate this. Try again.")),
+      build: build,
+      seed: () => saved,
+      act: (cubit) => cubit.generate(tLongNote),
+      expect: () => [
+        SummaryState(
+          status: SummaryStatus.loading,
+          summary: tSummary,
+          generatedAt: DateTime(2026, 12, 1),
+          isStale: true,
+        ),
+        SummaryState(
+          status: SummaryStatus.failure,
+          summary: tSummary,
+          generatedAt: DateTime(2026, 12, 1),
+          isStale: true,
+          errorMessage: "AI couldn't generate this. Try again.",
+        ),
+      ],
+    );
+
+    blocTest<SummaryCubit, SummaryState>(
+      'a successful Regenerate replaces the summary and clears the stale flag',
+      setUp: () => when(
+        () => summarizeNote(tLongNote),
+      ).thenAnswer((_) async => 'New point'),
+      build: build,
+      seed: () => saved,
+      act: (cubit) => cubit.generate(tLongNote),
+      skip: 1,
+      expect: () => [
+        SummaryState(
+          status: SummaryStatus.success,
+          summary: 'New point',
+          generatedAt: now,
+        ),
+      ],
+    );
+
     blocTest<SummaryCubit, SummaryState>(
       'emits nothing after close',
       setUp: () => when(() => summarizeNote(any())).thenAnswer((_) async {

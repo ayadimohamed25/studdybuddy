@@ -15,6 +15,11 @@ class SubjectsRepositoryImpl implements SubjectsRepository {
   /// Firestore's limit of writes per batch.
   static const int _batchSize = 500;
 
+  /// How long a delete waits for the server before giving up.
+  static const Duration _serverTimeout = Duration(seconds: 15);
+
+  static const String offlineDeleteMessage = 'Go online to delete a subject';
+
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
 
@@ -74,22 +79,44 @@ class SubjectsRepositoryImpl implements SubjectsRepository {
     }
   }
 
+  /// Deletes the subject and all its notes. Needs a connection: the notes are
+  /// read from the server (the cache may miss some, which would be left
+  /// behind), and the subject is deleted only once every note batch is done.
   @override
   Future<void> deleteSubject(String subjectId) async {
     try {
       final subject = _subjects.doc(subjectId);
-      final notes = (await subject.collection('notes').get()).docs;
+      final notes = (await _online(
+        subject
+            .collection('notes')
+            .get(const GetOptions(source: Source.server)),
+      )).docs;
       // The client SDK doesn't cascade: delete the notes first, in batches.
       for (var start = 0; start < notes.length; start += _batchSize) {
         final batch = _firestore.batch();
         for (final note in notes.skip(start).take(_batchSize)) {
           batch.delete(note.reference);
         }
-        _queue(batch.commit());
+        await _online(batch.commit());
       }
-      _queue(subject.delete());
+      await _online(subject.delete());
     } catch (error) {
       throw failureFromFirestore(error);
+    }
+  }
+
+  /// Waits for a server round trip. Offline (or no answer in time) it throws
+  /// [NetworkFailure] with [offlineDeleteMessage].
+  Future<T> _online<T>(Future<T> request) async {
+    try {
+      return await request.timeout(_serverTimeout);
+    } on TimeoutException {
+      throw const NetworkFailure(offlineDeleteMessage);
+    } on FirebaseException catch (error) {
+      if (error.code == 'unavailable') {
+        throw const NetworkFailure(offlineDeleteMessage);
+      }
+      rethrow;
     }
   }
 

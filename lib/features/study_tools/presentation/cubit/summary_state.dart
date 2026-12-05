@@ -21,6 +21,9 @@ class SummaryState extends Equatable {
   final bool isStale;
   final String? errorMessage;
 
+  /// A summary is available to show (new, saved, or kept after a failure).
+  bool get hasSummary => summary != null && summary!.trim().isNotEmpty;
+
   List<String> get bullets => [
     for (final line in (summary ?? '').split('\n'))
       if (line.trim().isNotEmpty) line.trim(),

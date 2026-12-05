@@ -93,6 +93,190 @@ void main() {
         ),
       ],
     );
+
+    blocTest<NoteEditorCubit, NoteEditorState>(
+      'any other load error emits loadFailure with its message (retry)',
+      setUp: () => when(
+        () => getNote(subjectId: 's1', noteId: 'n1'),
+      ).thenThrow(const NetworkFailure('No connection. Try again.')),
+      build: build,
+      act: (cubit) => cubit.start(subjectId: 's1', noteId: 'n1'),
+      expect: () => const [
+        NoteEditorState(status: NoteEditorStatus.loading, isNew: false),
+        NoteEditorState(
+          status: NoteEditorStatus.loadFailure,
+          isNew: false,
+          errorMessage: 'No connection. Try again.',
+        ),
+      ],
+    );
+  });
+
+  group('save an existing note', () {
+    final loaded = NoteEditorState(
+      status: NoteEditorStatus.ready,
+      isNew: false,
+      title: tNote.title,
+      content: tNote.content,
+      originalTitle: tNote.title,
+      originalContent: tNote.content,
+    );
+
+    void stubLoad() => when(
+      () => getNote(subjectId: 's1', noteId: 'n1'),
+    ).thenAnswer((_) async => tNote);
+
+    blocTest<NoteEditorCubit, NoteEditorState>(
+      'emits [saving, saved] and calls UpdateNote, not CreateNote',
+      setUp: () {
+        stubLoad();
+        when(
+          () => updateNote(
+            subjectId: 's1',
+            noteId: 'n1',
+            title: 'Limits 2',
+            content: tNote.content,
+          ),
+        ).thenAnswer((_) async {});
+      },
+      build: build,
+      act: (cubit) async {
+        await cubit.start(subjectId: 's1', noteId: 'n1');
+        cubit.titleChanged('Limits 2');
+        await cubit.save();
+      },
+      skip: 3,
+      expect: () => [
+        loaded.copyWith(status: NoteEditorStatus.saving, title: 'Limits 2'),
+        loaded.copyWith(
+          status: NoteEditorStatus.saved,
+          title: 'Limits 2',
+          originalTitle: 'Limits 2',
+        ),
+      ],
+      verify: (_) => verifyNever(
+        () => createNote(
+          subjectId: any(named: 'subjectId'),
+          title: any(named: 'title'),
+          content: any(named: 'content'),
+        ),
+      ),
+    );
+
+    blocTest<NoteEditorCubit, NoteEditorState>(
+      'emits [saving, actionFailure] and keeps the text when UpdateNote fails',
+      setUp: () {
+        stubLoad();
+        when(
+          () => updateNote(
+            subjectId: any(named: 'subjectId'),
+            noteId: any(named: 'noteId'),
+            title: any(named: 'title'),
+            content: any(named: 'content'),
+          ),
+        ).thenThrow(const AuthFailure('You are signed out. Sign in again.'));
+      },
+      build: build,
+      act: (cubit) async {
+        await cubit.start(subjectId: 's1', noteId: 'n1');
+        cubit.titleChanged('Limits 2');
+        await cubit.save();
+      },
+      skip: 3,
+      expect: () => [
+        loaded.copyWith(status: NoteEditorStatus.saving, title: 'Limits 2'),
+        loaded.copyWith(
+          status: NoteEditorStatus.actionFailure,
+          title: 'Limits 2',
+          errorMessage: 'You are signed out. Sign in again.',
+        ),
+      ],
+    );
+  });
+
+  group('delete', () {
+    void stubLoad() => when(
+      () => getNote(subjectId: 's1', noteId: 'n1'),
+    ).thenAnswer((_) async => tNote);
+
+    blocTest<NoteEditorCubit, NoteEditorState>(
+      'emits [saving, deleted] and deletes the note',
+      setUp: () {
+        stubLoad();
+        when(
+          () => deleteNote(subjectId: 's1', noteId: 'n1'),
+        ).thenAnswer((_) async {});
+      },
+      build: build,
+      act: (cubit) async {
+        await cubit.start(subjectId: 's1', noteId: 'n1');
+        await cubit.delete();
+      },
+      skip: 2,
+      expect: () => [
+        isA<NoteEditorState>().having(
+          (s) => s.status,
+          'status',
+          NoteEditorStatus.saving,
+        ),
+        isA<NoteEditorState>().having(
+          (s) => s.status,
+          'status',
+          NoteEditorStatus.deleted,
+        ),
+      ],
+      verify: (_) =>
+          verify(() => deleteNote(subjectId: 's1', noteId: 'n1')).called(1),
+    );
+
+    blocTest<NoteEditorCubit, NoteEditorState>(
+      'emits [saving, actionFailure] with the message when delete fails',
+      setUp: () {
+        stubLoad();
+        when(
+          () => deleteNote(
+            subjectId: any(named: 'subjectId'),
+            noteId: any(named: 'noteId'),
+          ),
+        ).thenThrow(const NetworkFailure('No connection. Try again.'));
+      },
+      build: build,
+      act: (cubit) async {
+        await cubit.start(subjectId: 's1', noteId: 'n1');
+        await cubit.delete();
+      },
+      skip: 2,
+      expect: () => [
+        isA<NoteEditorState>().having(
+          (s) => s.status,
+          'status',
+          NoteEditorStatus.saving,
+        ),
+        isA<NoteEditorState>()
+            .having((s) => s.status, 'status', NoteEditorStatus.actionFailure)
+            .having(
+              (s) => s.errorMessage,
+              'errorMessage',
+              'No connection. Try again.',
+            ),
+      ],
+    );
+
+    blocTest<NoteEditorCubit, NoteEditorState>(
+      'does nothing for a new note (nothing to delete)',
+      build: build,
+      act: (cubit) async {
+        await cubit.start(subjectId: 's1');
+        await cubit.delete();
+      },
+      expect: () => const [NoteEditorState(status: NoteEditorStatus.ready)],
+      verify: (_) => verifyNever(
+        () => deleteNote(
+          subjectId: any(named: 'subjectId'),
+          noteId: any(named: 'noteId'),
+        ),
+      ),
+    );
   });
 
   group('save', () {

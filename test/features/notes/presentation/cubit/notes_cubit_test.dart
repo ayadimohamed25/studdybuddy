@@ -99,4 +99,131 @@ void main() {
       NotesState(status: NotesStatus.loading, subject: tSubject),
     ],
   );
+
+  group('subject actions', () {
+    const loading = NotesState(status: NotesStatus.loading);
+    const offline = NetworkFailure('Go online to delete a subject');
+
+    // The actions work on the subject passed to load().
+    void stubQuietStreams() {
+      when(
+        () => watchSubjects(),
+      ).thenAnswer((_) => const Stream<List<Subject>>.empty());
+      when(
+        () => watchNotes('s1'),
+      ).thenAnswer((_) => const Stream<List<Never>>.empty());
+    }
+
+    blocTest<NotesCubit, NotesState>(
+      'renameSubject renames the loaded subject and emits no error',
+      setUp: () {
+        stubQuietStreams();
+        when(
+          () => renameSubject(subjectId: 's1', name: 'Calculus'),
+        ).thenAnswer((_) async {});
+      },
+      build: build,
+      act: (cubit) async {
+        cubit.load('s1');
+        await cubit.renameSubject('Calculus');
+      },
+      expect: () => const [loading],
+      verify: (_) => verify(
+        () => renameSubject(subjectId: 's1', name: 'Calculus'),
+      ).called(1),
+    );
+
+    blocTest<NotesCubit, NotesState>(
+      'renameSubject emits an action error when it fails',
+      setUp: () {
+        stubQuietStreams();
+        when(
+          () => renameSubject(
+            subjectId: any(named: 'subjectId'),
+            name: any(named: 'name'),
+          ),
+        ).thenThrow(const ValidationFailure('Name is required'));
+      },
+      build: build,
+      act: (cubit) async {
+        cubit.load('s1');
+        await cubit.renameSubject(' ');
+      },
+      expect: () => const [
+        loading,
+        NotesState(
+          status: NotesStatus.loading,
+          actionError: 'Name is required',
+        ),
+      ],
+    );
+
+    blocTest<NotesCubit, NotesState>(
+      'deleteSubject returns true so the page can leave',
+      setUp: () {
+        stubQuietStreams();
+        when(() => deleteSubject('s1')).thenAnswer((_) async {});
+      },
+      build: build,
+      act: (cubit) async {
+        cubit.load('s1');
+        expect(await cubit.deleteSubject(), isTrue);
+      },
+      expect: () => const [loading],
+      verify: (_) => verify(() => deleteSubject('s1')).called(1),
+    );
+
+    blocTest<NotesCubit, NotesState>(
+      'deleteSubject returns false and shows the error when offline',
+      setUp: () {
+        stubQuietStreams();
+        when(() => deleteSubject(any())).thenThrow(offline);
+      },
+      build: build,
+      act: (cubit) async {
+        cubit.load('s1');
+        expect(await cubit.deleteSubject(), isFalse);
+      },
+      expect: () => [
+        loading,
+        NotesState(status: NotesStatus.loading, actionError: offline.message),
+      ],
+    );
+
+    blocTest<NotesCubit, NotesState>(
+      'countNotes returns the number of notes of the loaded subject',
+      setUp: () {
+        stubQuietStreams();
+        when(() => countSubjectNotes('s1')).thenAnswer((_) async => 3);
+      },
+      build: build,
+      act: (cubit) async {
+        cubit.load('s1');
+        expect(await cubit.countNotes(), 3);
+      },
+      expect: () => const [loading],
+    );
+
+    blocTest<NotesCubit, NotesState>(
+      'countNotes returns null and shows the error when it fails',
+      setUp: () {
+        stubQuietStreams();
+        when(
+          () => countSubjectNotes(any()),
+        ).thenThrow(const NetworkFailure('No connection. Try again.'));
+      },
+      build: build,
+      act: (cubit) async {
+        cubit.load('s1');
+        expect(await cubit.countNotes(), isNull);
+      },
+      expect: () => const [
+        loading,
+        NotesState(
+          status: NotesStatus.loading,
+          actionError: 'No connection. Try again.',
+        ),
+      ],
+    );
+  });
 }
