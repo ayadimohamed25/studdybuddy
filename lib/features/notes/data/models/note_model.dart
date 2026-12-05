@@ -11,6 +11,7 @@ class NoteModel {
     required this.title,
     required this.content,
     this.summary,
+    this.summaryUpdatedAt,
     this.updatedAt,
   });
 
@@ -25,6 +26,7 @@ class NoteModel {
       title: map['title'] as String? ?? '',
       content: map['content'] as String? ?? '',
       summary: map['summary'] as String?,
+      summaryUpdatedAt: (map['summaryUpdatedAt'] as Timestamp?)?.toDate(),
       updatedAt: (map['updatedAt'] as Timestamp?)?.toDate(),
     );
   }
@@ -34,6 +36,7 @@ class NoteModel {
   final String title;
   final String content;
   final String? summary;
+  final DateTime? summaryUpdatedAt;
   final DateTime? updatedAt;
 
   /// Map written when the note is created.
@@ -57,12 +60,20 @@ class NoteModel {
     'updatedAt': FieldValue.serverTimestamp(),
   };
 
+  /// Map written when an AI summary is saved. Leaves `updatedAt` untouched,
+  /// so `updatedAt > summaryUpdatedAt` means the note changed since (F3 AC5).
+  static Map<String, Object?> summaryMap(String summary) => {
+    'summary': summary,
+    'summaryUpdatedAt': FieldValue.serverTimestamp(),
+  };
+
   Note toEntity() => Note(
     id: id,
     subjectId: subjectId,
     title: title,
     content: content,
     summary: summary,
+    summaryUpdatedAt: summaryUpdatedAt,
     updatedAt: updatedAt,
   );
 }

@@ -113,6 +113,21 @@ class NotesRepositoryImpl implements NotesRepository {
     }
   }
 
+  @override
+  Future<void> updateSummary({
+    required String noteId,
+    required String subjectId,
+    required String summary,
+  }) async {
+    try {
+      _queue(
+        _notes(subjectId).doc(noteId).update(NoteModel.summaryMap(summary)),
+      );
+    } catch (error) {
+      throw failureFromFirestore(error);
+    }
+  }
+
   /// Writes are not awaited: offline, Firestore queues them and their future
   /// only completes once the server confirms. Queued writes show no error.
   void _queue(Future<void> write) => unawaited(write.catchError((Object _) {}));
