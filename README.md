@@ -1,5 +1,12 @@
 # StudyBuddy
 
+## Status
+
+- **F1 Auth & profile, F2 Subjects & notes, F3 AI study tools: done.** All acceptance criteria are ticked in `docs/specs/`.
+- `flutter analyze`: 0 issues. `flutter test`: all 250 tests passing.
+- Built with the Stitch, Dart and Firebase MCP servers.
+- `AUTHENTICATION.md`, `PROJECT_SPEC.md` and `PROJECT_STRUCTURE_02.md` are from earlier course sessions; the current documentation is in `docs/`.
+
 A Flutter + Firebase app that lets students organize notes by subject and study them with AI: summaries, quizzes and flashcards.
 
 This repository is also a **ready-to-use AI-assisted development kit**: the same files steer Antigravity, Claude Code, Cursor, Codex, Copilot, OpenCode, Kilo and Cline.
