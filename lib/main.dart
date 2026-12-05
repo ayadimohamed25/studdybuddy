@@ -1,3 +1,4 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -21,8 +22,8 @@ Future<void> main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  // TODO(developer): activate Firebase App Check (firebase_app_check) before
-  // the AI study tools feature. Needs provider setup in the Firebase console.
+  // App Check protects Firebase AI Logic (F3). Must run before any AI call.
+  await _activateAppCheck();
 
   await initDependencies();
 
@@ -35,6 +36,21 @@ Future<void> main() async {
   );
 
   runApp(App(router: router));
+}
+
+/// Debug builds use the debug provider: register the token it logs in the
+/// Firebase console (see README). Release builds use device attestation.
+/// Web is not a v1 target (it would need a reCAPTCHA key), so it is skipped.
+Future<void> _activateAppCheck() async {
+  if (kIsWeb) return;
+  await FirebaseAppCheck.instance.activate(
+    providerAndroid: kDebugMode
+        ? const AndroidDebugProvider()
+        : const AndroidPlayIntegrityProvider(),
+    providerApple: kDebugMode
+        ? const AppleDebugProvider()
+        : const AppleAppAttestWithDeviceCheckFallbackProvider(),
+  );
 }
 
 void _registerFontLicenses() {

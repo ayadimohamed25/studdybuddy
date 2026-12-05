@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
@@ -7,6 +6,7 @@ import '../../features/auth/presentation/pages/profile_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/notes/presentation/pages/note_editor_page.dart';
 import '../../features/notes/presentation/pages/notes_page.dart';
+import '../../features/study_tools/presentation/pages/study_hub_page.dart';
 import '../../features/subjects/presentation/pages/subjects_page.dart';
 import 'app_routes.dart';
 import 'auth_state_listenable.dart';
@@ -61,10 +61,12 @@ GoRouter createAppRouter(AuthStateListenable authState) {
                   noteId: state.pathParameters['noteId'],
                 ),
                 routes: [
-                  // TODO(developer): replace with the study hub in F3.
                   GoRoute(
                     path: 'study',
-                    builder: (_, _) => const _PlaceholderPage('Study hub'),
+                    builder: (_, state) => StudyHubPage(
+                      subjectId: state.pathParameters['subjectId']!,
+                      noteId: state.pathParameters['noteId']!,
+                    ),
                   ),
                 ],
               ),
@@ -74,19 +76,4 @@ GoRouter createAppRouter(AuthStateListenable authState) {
       ),
     ],
   );
-}
-
-/// Temporary screen shown until the real page exists.
-class _PlaceholderPage extends StatelessWidget {
-  const _PlaceholderPage(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: Center(child: Text(title)),
-    );
-  }
 }

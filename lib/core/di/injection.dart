@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_ai/firebase_ai.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 
@@ -24,6 +25,15 @@ import '../../features/notes/domain/usecases/update_note.dart';
 import '../../features/notes/domain/usecases/watch_notes.dart';
 import '../../features/notes/presentation/cubit/note_editor_cubit.dart';
 import '../../features/notes/presentation/cubit/notes_cubit.dart';
+import '../../features/study_tools/data/repositories/study_ai_repository_impl.dart';
+import '../../features/study_tools/domain/repositories/study_ai_repository.dart';
+import '../../features/study_tools/domain/usecases/generate_flashcards.dart';
+import '../../features/study_tools/domain/usecases/generate_quiz.dart';
+import '../../features/study_tools/domain/usecases/summarize_note.dart';
+import '../../features/study_tools/presentation/cubit/flashcards_cubit.dart';
+import '../../features/study_tools/presentation/cubit/quiz_cubit.dart';
+import '../../features/study_tools/presentation/cubit/study_hub_cubit.dart';
+import '../../features/study_tools/presentation/cubit/summary_cubit.dart';
 import '../../features/subjects/data/repositories/subjects_repository_impl.dart';
 import '../../features/subjects/domain/repositories/subjects_repository.dart';
 import '../../features/subjects/domain/usecases/count_subject_notes.dart';
@@ -41,13 +51,14 @@ Future<void> initDependencies() async {
   // External
   sl
     ..registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance)
-    ..registerLazySingleton<FirebaseFirestore>(
-      () => FirebaseFirestore.instance,
-    );
+    ..registerLazySingleton<FirebaseFirestore>(() => FirebaseFirestore.instance)
+    // Gemini Developer API backend (not Vertex AI / Agent Platform).
+    ..registerLazySingleton<FirebaseAI>(FirebaseAI.googleAI);
 
   _initAuth();
   _initSubjects();
   _initNotes();
+  _initStudyTools();
 }
 
 void _initAuth() {
@@ -96,4 +107,18 @@ void _initNotes() {
     ..registerLazySingleton(() => DeleteNote(sl()))
     ..registerFactory(() => NotesCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => NoteEditorCubit(sl(), sl(), sl(), sl()));
+}
+
+void _initStudyTools() {
+  sl
+    ..registerLazySingleton<StudyAiRepository>(
+      () => StudyAiRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton(() => SummarizeNote(sl(), sl()))
+    ..registerLazySingleton(() => GenerateQuiz(sl()))
+    ..registerLazySingleton(() => GenerateFlashcards(sl()))
+    ..registerFactory(() => StudyHubCubit(sl()))
+    ..registerFactory(() => SummaryCubit(sl()))
+    ..registerFactory(() => QuizCubit(sl()))
+    ..registerFactory(() => FlashcardsCubit(sl()));
 }

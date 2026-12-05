@@ -53,7 +53,25 @@ spec ─► prompt 03 (plan) ─► approve ─► tests + code ─► analyze/t
 
 ## Firebase AI Logic: App Check
 
-The AI features need **App Check**. In development, use the debug provider and register the debug token printed in your logs in the Firebase console (*App Check → Apps → Manage debug tokens*). Without it, AI calls fail.
+The AI study tools (F3) call Gemini through **Firebase AI Logic** with the **Gemini Developer API** backend (works on the free Spark plan). The model name lives only in `lib/core/ai/ai_config.dart`; check it against <https://firebase.google.com/docs/ai-logic/models> before changing it.
+
+The AI features need **App Check**. `main.dart` activates it before any AI call: debug builds use the **debug provider**, release builds use Play Integrity (Android) or App Attest with DeviceCheck fallback (iOS). Without a registered debug token, every AI call fails and the app shows "AI couldn't generate this. Try again."
+
+**Register your debug token (once per device or emulator install):**
+
+1. Run a debug build: `flutter run`.
+2. Copy the token from the logs:
+   - **Android:** in the `flutter run` output or Logcat, find the line
+     `DebugAppCheckProvider: Enter this debug secret into the allow list in the Firebase Console for your project: <TOKEN>`.
+   - **iOS:** open `ios/Runner.xcworkspace` in Xcode, add `-FIRDebugEnabled` under *Product → Scheme → Edit Scheme → Run → Arguments Passed On Launch*, run, and find
+     `[AppCheckCore][I-GAC004001] App Check debug token: '<TOKEN>'` in the Xcode console.
+3. In the [Firebase console](https://console.firebase.google.com/), open your project, then **Security → App Check → Apps** tab.
+4. Find your app (Android or iOS), click the **⋮** menu, choose **Manage debug tokens**, then **Add debug token**. Give it a name (for example `my-pixel-emulator`), paste the token, and save.
+5. Restart the app and try *Generate summary* again.
+
+Keep the token private: never commit it or ship it. If it leaks, delete it with *Manage debug tokens*. Reinstalling the app or wiping the emulator creates a new token that you must register again.
+
+Make sure the **Firebase AI Logic** page of the console shows the Gemini Developer API as enabled. Turning on App Check *enforcement* for AI Logic is optional in development; once enforced, only registered debug tokens and real attested devices can call the model.
 
 ## Ground rules
 
