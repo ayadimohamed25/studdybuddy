@@ -110,8 +110,9 @@ class StudyAiRepositoryImpl implements StudyAiRepository {
       throw const AiFailure(busyMessage);
     } on ServerException {
       throw const AiFailure(busyMessage);
-    } catch (_) {
+    } on Exception {
       // Blocked responses, App Check / network errors, unknown model, ...
+      // Errors (programming bugs) are not caught: they must surface.
       throw const AiFailure(StudyAiParser.invalidMessage);
     }
   }

@@ -100,6 +100,21 @@ void main() {
         _throwsAi,
       );
     });
+
+    test('a question with duplicate options throws AiFailure', () {
+      expect(
+        () => StudyAiParser.quiz(
+          _quiz([
+            for (var i = 0; i < 4; i++) _question(i),
+            {
+              ..._question(4),
+              'options': ['Paris', 'Rome', 'paris ', 'Berlin'],
+            },
+          ]),
+        ),
+        _throwsAi,
+      );
+    });
   });
 
   group('flashcards', () {
@@ -113,6 +128,25 @@ void main() {
 
     test('7 cards throws AiFailure', () {
       expect(() => StudyAiParser.flashcards(_cards(7)), _throwsAi);
+    });
+
+    String deckWithBack(String back) => jsonEncode({
+      'cards': [
+        for (var i = 0; i < 7; i++) {'front': 'F$i', 'back': 'B$i'},
+        {'front': 'F7', 'back': back},
+      ],
+    });
+
+    test('a back of exactly 30 words is accepted', () {
+      final back = List.filled(30, 'word').join(' ');
+
+      expect(StudyAiParser.flashcards(deckWithBack(back)).last.back, back);
+    });
+
+    test('a back over 30 words throws AiFailure', () {
+      final back = List.filled(31, 'word').join(' ');
+
+      expect(() => StudyAiParser.flashcards(deckWithBack(back)), _throwsAi);
     });
 
     test('a missing back throws AiFailure', () {

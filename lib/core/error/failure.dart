@@ -31,3 +31,8 @@ class ValidationFailure extends Failure {
 class AiFailure extends Failure {
   const AiFailure(super.message);
 }
+
+/// An error no other [Failure] describes (unexpected SDK error or code).
+class UnknownFailure extends Failure {
+  const UnknownFailure([super.message = 'Something went wrong. Try again.']);
+}

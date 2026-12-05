@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/ai/ai_config.dart';
 import '../../../notes/domain/entities/note.dart';
 import '../../domain/validation/study_rules.dart';
 import '../cubit/summary_cubit.dart';
@@ -26,7 +27,8 @@ class SummaryTab extends StatelessWidget {
           icon: Icons.auto_awesome,
           title: 'Summarize this note',
           message:
-              "Get 3–6 key points from your note, in the note's language. "
+              'Get ${AiConfig.minSummaryBullets}–${AiConfig.maxSummaryBullets} '
+              "key points from your note, in the note's language. "
               'The summary is saved on the note.',
           actionLabel: 'Generate summary',
           canUseAi: canUseAi,

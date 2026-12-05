@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/ai/ai_config.dart';
 import '../../../notes/domain/entities/note.dart';
 import '../../domain/validation/study_rules.dart';
 import '../cubit/flashcards_cubit.dart';
@@ -25,7 +26,9 @@ class FlashcardsTab extends StatelessWidget {
         FlashcardsStatus.initial => AiIntroCard(
           icon: Icons.style_outlined,
           title: 'Memorize with flashcards',
-          message: 'Get 8 cards with the key ideas of your note. Tap to flip.',
+          message:
+              'Get ${AiConfig.flashcardCount} cards with the key ideas of '
+              'your note. Tap to flip.',
           actionLabel: 'Generate flashcards',
           canUseAi: StudyRules.canUseAi(note),
           onGenerate: () => cubit.generate(note),

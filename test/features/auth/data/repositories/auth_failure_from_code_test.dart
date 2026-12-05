@@ -37,10 +37,10 @@ void main() {
     );
   });
 
-  test('an unknown code maps to a generic message', () {
-    expect(
-      authFailureFromCode('something-new').message,
-      'Something went wrong. Try again.',
-    );
+  test('an unknown code maps to an UnknownFailure with a generic message', () {
+    final failure = authFailureFromCode('something-new');
+
+    expect(failure, isA<UnknownFailure>());
+    expect(failure.message, 'Something went wrong. Try again.');
   });
 }

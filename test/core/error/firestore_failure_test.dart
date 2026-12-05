@@ -41,10 +41,17 @@ void main() {
     );
   });
 
-  test('anything else becomes a generic message', () {
+  test('anything else becomes an UnknownFailure with a generic message', () {
+    final failure = failureFromFirestore(StateError('boom'));
+
+    expect(failure, isA<UnknownFailure>());
+    expect(failure.message, 'Something went wrong. Try again.');
+  });
+
+  test('an unknown Firestore code is not mistaken for an auth problem', () {
     expect(
-      failureFromFirestore(StateError('boom')).message,
-      'Something went wrong. Try again.',
+      failureFromFirestore(_firestoreError('internal')),
+      isA<UnknownFailure>(),
     );
   });
 }

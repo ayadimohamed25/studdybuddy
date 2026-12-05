@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/ai/ai_config.dart';
 import '../../../notes/domain/entities/note.dart';
 import '../../domain/validation/study_rules.dart';
 import '../cubit/quiz_cubit.dart';
@@ -26,7 +27,8 @@ class QuizTab extends StatelessWidget {
           icon: Icons.quiz_outlined,
           title: 'Test yourself',
           message:
-              'Answer 5 multiple-choice questions about this note, '
+              'Answer ${AiConfig.quizSize} multiple-choice questions about '
+              'this note, '
               'one at a time.',
           actionLabel: 'Generate quiz',
           canUseAi: StudyRules.canUseAi(note),

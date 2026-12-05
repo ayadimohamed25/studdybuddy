@@ -18,7 +18,7 @@ Full explanation: `docs/architecture.md`. This rule is the checklist.
 
 | Layer | May import | Must NOT import |
 |---|---|---|
-| domain | `dart:*`, `equatable`, other domain files, `core/error` (pure Dart) | `flutter`, `firebase_*`, `cloud_firestore`, `data/`, `presentation/` |
+| domain | `dart:*`, `equatable`, other domain files, `core/error/failure.dart` and `core/ai/ai_config.dart` (pure Dart) | `flutter`, `firebase_*`, `cloud_firestore`, `data/`, `presentation/` |
 | data | domain, Firebase SDKs, `core/error` | `presentation/`, `flutter/material.dart` |
 | presentation | domain, `flutter_bloc`, `go_router`, Flutter | `data/`, Firebase SDKs |
 

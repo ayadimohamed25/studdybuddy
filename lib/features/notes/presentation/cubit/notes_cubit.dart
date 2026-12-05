@@ -59,7 +59,7 @@ class NotesCubit extends Cubit<NotesState> {
           subject: state.subject,
           errorMessage: error is Failure
               ? error.message
-              : 'Something went wrong. Try again.',
+              : const UnknownFailure().message,
         ),
       ),
     );

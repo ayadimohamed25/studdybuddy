@@ -80,7 +80,7 @@ class SubjectsCubit extends Cubit<SubjectsState> {
   }
 
   String _messageOf(Object error) =>
-      error is Failure ? error.message : 'Something went wrong. Try again.';
+      error is Failure ? error.message : const UnknownFailure().message;
 
   @override
   Future<void> close() async {

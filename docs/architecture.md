@@ -22,8 +22,10 @@ lib/
 │   ├── ai/ai_config.dart          # Gemini model name (one constant) + limits
 │   ├── di/injection.dart          # get_it registrations
 │   ├── error/failure.dart         # sealed Failure classes
+│   ├── error/firestore_failure.dart # Firestore error → Failure (used by data/)
 │   ├── router/app_router.dart     # go_router + auth redirect
-│   └── theme/app_theme.dart
+│   ├── theme/app_theme.dart
+│   └── widgets/                   # shared UI: empty state, error + retry, confirm dialog, primary button
 └── features/
     ├── auth/
     │   ├── domain/
@@ -101,7 +103,12 @@ class NetworkFailure extends Failure { const NetworkFailure(super.message); }
 class NotFoundFailure extends Failure { const NotFoundFailure(super.message); }
 class ValidationFailure extends Failure { const ValidationFailure(super.message); }
 class AiFailure extends Failure { const AiFailure(super.message); }
+class UnknownFailure extends Failure {
+  const UnknownFailure([super.message = 'Something went wrong. Try again.']);
+}
 ```
+
+- Use `UnknownFailure` for any error no other `Failure` describes (an unexpected SDK error or code). Never use `AuthFailure` as a catch-all.
 
 - **data** catches Firebase exceptions → throws a `Failure`.
 - **presentation** (Cubit) catches `Failure` → emits `status: failure, errorMessage: f.message`.

@@ -2,7 +2,7 @@
 
 ## 1. Instruction given to the AI
 
-Read `specs/00_project_overview.md` in my existing StudyBuddy Flutter project. Use that file as the source of truth for the app's features and user flows.
+Read `docs/product/overview.md` in my existing StudyBuddy Flutter project. Use that file as the source of truth for the app's features and user flows.
 
 Generate a complete, ready-to-paste prompt for Google Stitch to design the StudyBuddy mobile app.
 

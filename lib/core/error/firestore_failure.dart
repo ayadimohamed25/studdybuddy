@@ -16,5 +16,5 @@ Failure failureFromFirestore(Object error) => switch (error) {
   FirebaseException(code: 'not-found') => const NotFoundFailure(
     'This item no longer exists',
   ),
-  _ => const AuthFailure('Something went wrong. Try again.'),
+  _ => const UnknownFailure(),
 };

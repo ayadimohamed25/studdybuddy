@@ -37,20 +37,28 @@ abstract final class StudyAiParser {
     if (items.length != AiConfig.flashcardCount) {
       throw const AiFailure(invalidMessage);
     }
-    return [
-      for (final item in items)
-        if (item is Map<String, Object?>)
-          Flashcard(front: _string(item['front']), back: _string(item['back']))
-        else
-          throw const AiFailure(invalidMessage),
-    ];
+    return [for (final item in items) _card(item)];
+  }
+
+  static Flashcard _card(Object? item) {
+    if (item is! Map<String, Object?>) throw const AiFailure(invalidMessage);
+    final back = _string(item['back']);
+    // F3 AC9: the back is at most 30 words.
+    if (back.split(RegExp(r'\s+')).length > AiConfig.maxFlashcardBackWords) {
+      throw const AiFailure(invalidMessage);
+    }
+    return Flashcard(front: _string(item['front']), back: back);
   }
 
   static QuizQuestion _question(Object? item) {
     if (item is! Map<String, Object?>) throw const AiFailure(invalidMessage);
     final options = _list(item, 'options').map(_string).toList();
     final correctIndex = item['correctIndex'];
+    // Options must all differ (ignoring case and spaces), or two could be
+    // "correct".
+    final distinct = options.map((o) => o.toLowerCase()).toSet();
     if (options.length != AiConfig.quizOptionCount ||
+        distinct.length != options.length ||
         correctIndex is! int ||
         correctIndex < 0 ||
         correctIndex >= AiConfig.quizOptionCount) {

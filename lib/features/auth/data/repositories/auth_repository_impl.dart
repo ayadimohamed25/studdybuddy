@@ -10,7 +10,6 @@ import '../models/app_user_model.dart';
 
 const String _wrongCredentials = 'Wrong email or password';
 const String _noConnection = 'No connection. Try again.';
-const String _generic = 'Something went wrong. Try again.';
 
 /// Maps a Firebase Auth or Firestore error code to a user-safe [Failure].
 ///
@@ -27,7 +26,7 @@ Failure authFailureFromCode(String code) => switch (code) {
   'network-request-failed' ||
   'unavailable' => const NetworkFailure(_noConnection),
   'too-many-requests' => const AuthFailure('Too many attempts. Wait a moment.'),
-  _ => const AuthFailure(_generic),
+  _ => const UnknownFailure(),
 };
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -126,7 +125,7 @@ class AuthRepositoryImpl implements AuthRepository {
         throw _mapError(error);
       }
       final user = credential.user;
-      if (user == null) throw const AuthFailure(_generic);
+      if (user == null) throw const UnknownFailure();
 
       final model = AppUserModel(id: user.uid, email: email, displayName: name);
       try {
@@ -223,7 +222,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   AppUser _requireUser(User? user) {
     final appUser = _toAppUser(user);
-    if (appUser == null) throw const AuthFailure(_generic);
+    if (appUser == null) throw const UnknownFailure();
     return appUser;
   }
 
@@ -231,6 +230,6 @@ class AuthRepositoryImpl implements AuthRepository {
     Failure() => error,
     FirebaseException(:final code) => authFailureFromCode(code),
     TimeoutException() => const NetworkFailure(_noConnection),
-    _ => const AuthFailure(_generic),
+    _ => const UnknownFailure(),
   };
 }

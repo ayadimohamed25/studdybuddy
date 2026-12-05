@@ -57,7 +57,16 @@ class NotesRepositoryImpl implements NotesRepository {
     required String noteId,
   }) async {
     try {
-      final snapshot = await _notes(subjectId).doc(noteId).get();
+      // Right after a save, `updatedAt` is still a pending server timestamp.
+      // Estimating it (local clock) keeps "note changed since this summary"
+      // (F3 AC5) correct instead of reading it as null.
+      final snapshot = await _notes(subjectId)
+          .doc(noteId)
+          .get(
+            const GetOptions(
+              serverTimestampBehavior: ServerTimestampBehavior.estimate,
+            ),
+          );
       final data = snapshot.data();
       if (data == null) throw const NotFoundFailure('This note was deleted');
       return NoteModel.fromMap(snapshot.id, subjectId, data).toEntity();

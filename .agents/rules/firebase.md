@@ -9,6 +9,7 @@ description: "Apply when the task touches Firebase Auth, Cloud Firestore, App Ch
 
 - Firebase is configured with `flutterfire configure`; `lib/firebase_options.dart` is generated, never edited by hand.
 - Firebase SDK calls appear **only** in `features/*/data/`. Domain and presentation never import Firebase.
+  - One exception: `core/error/firestore_failure.dart` imports `firebase_core` only to match `FirebaseException` codes and map them to a `Failure`. It makes no Firebase calls and only `data/` uses it. Don't add other Firebase code to `core/`.
 - Before writing Firebase code, check current docs (Firebase MCP server, Developer Knowledge MCP or a Firebase skill). Don't rely on memory: these APIs change.
 
 ## Auth
