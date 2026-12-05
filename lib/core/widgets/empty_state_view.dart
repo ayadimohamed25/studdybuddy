@@ -32,18 +32,24 @@ class EmptyStateView extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 32,
-                backgroundColor: theme.colorScheme.primaryContainer,
+                backgroundColor: theme.colorScheme.surfaceContainer,
                 foregroundColor: theme.colorScheme.primary,
-                child: Icon(icon, size: 32),
+                child: Icon(icon, size: 30),
               ),
               const SizedBox(height: 16),
               Text(
                 title,
-                style: theme.textTheme.titleMedium,
+                style: theme.textTheme.titleLarge,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
-              Text(message, textAlign: TextAlign.center),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.secondary,
+                ),
+              ),
               const SizedBox(height: 32),
               PrimaryButton(label: actionLabel, onPressed: onAction),
             ],

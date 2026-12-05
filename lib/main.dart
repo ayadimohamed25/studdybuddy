@@ -1,5 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'app.dart';
 import 'core/di/injection.dart';
@@ -11,6 +14,11 @@ import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Fonts are bundled in assets/google_fonts: never download them.
+  GoogleFonts.config.allowRuntimeFetching = false;
+  _registerFontLicenses();
+
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // TODO(developer): activate Firebase App Check (firebase_app_check) before
@@ -27,6 +35,17 @@ Future<void> main() async {
   );
 
   runApp(App(router: router));
+}
+
+void _registerFontLicenses() {
+  for (final family in const ['Inter', 'PlusJakartaSans']) {
+    LicenseRegistry.addLicense(() async* {
+      final license = await rootBundle.loadString(
+        'assets/google_fonts/$family-OFL.txt',
+      );
+      yield LicenseEntryWithLineBreaks([family], license);
+    });
+  }
 }
 
 Future<AppUser?> _firstAuthState(WatchAuthState watchAuthState) async {

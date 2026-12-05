@@ -54,7 +54,7 @@ class _RegisterFormState extends State<RegisterForm> {
         return AuthLayout(
           title: 'Create your account',
           subtitle: 'Keep your notes by subject and study them with AI.',
-          children: [
+          body: [
             AutofillGroup(
               child: Column(
                 children: [
@@ -102,13 +102,14 @@ class _RegisterFormState extends State<RegisterForm> {
                 ],
               ),
             ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 24),
             PrimaryButton(
               label: 'Create account',
               isLoading: loading,
               onPressed: _submit,
             ),
-            const SizedBox(height: 16),
+          ],
+          footer: [
             Wrap(
               alignment: WrapAlignment.center,
               crossAxisAlignment: WrapCrossAlignment.center,

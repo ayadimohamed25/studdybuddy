@@ -99,6 +99,8 @@ class _ProfileForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ProfileCubit>();
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final initialSource = user.displayName.isNotEmpty
         ? user.displayName
         : user.email;
@@ -115,45 +117,69 @@ class _ProfileForm extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Center(
-                child: CircleAvatar(
-                  radius: 40,
-                  backgroundColor: AppTheme.primary,
-                  foregroundColor: Colors.white,
-                  child: Text(
-                    initial,
-                    style: const TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w700,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerLowest,
+                    shape: BoxShape.circle,
+                    boxShadow: AppTheme.softShadow,
+                  ),
+                  child: CircleAvatar(
+                    radius: 40,
+                    backgroundColor: colors.primaryContainer,
+                    foregroundColor: colors.onPrimaryContainer,
+                    child: Text(
+                      initial,
+                      style: textTheme.headlineLarge?.copyWith(
+                        fontSize: 32,
+                        fontWeight: FontWeight.w700,
+                        color: colors.onPrimaryContainer,
+                      ),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 32),
-              AuthTextField(
-                controller: name,
-                label: 'Name',
-                icon: Icons.person_outline,
-                errorText: nameError,
-                enabled: !saving,
-                keyboardType: TextInputType.name,
-                textInputAction: TextInputAction.done,
-                onSubmitted: (value) => cubit.save(value),
-              ),
-              const SizedBox(height: 16),
-              AuthTextField(
-                controller: email,
-                label: 'Email (cannot be changed)',
-                icon: Icons.mail_outline,
-                readOnly: true,
-              ),
-              const SizedBox(height: 32),
-              PrimaryButton(
-                label: 'Save',
-                isLoading: saving,
-                onPressed: () {
-                  FocusScope.of(context).unfocus();
-                  cubit.save(name.text);
-                },
+              const SizedBox(height: 24),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerLowest,
+                  borderRadius: AppTheme.cardRadius,
+                  boxShadow: AppTheme.softShadow,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AuthTextField(
+                        controller: name,
+                        label: 'Name',
+                        icon: Icons.person_outline,
+                        errorText: nameError,
+                        enabled: !saving,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.done,
+                        onSubmitted: (value) => cubit.save(value),
+                      ),
+                      const SizedBox(height: 16),
+                      AuthTextField(
+                        controller: email,
+                        label: 'Email (cannot be changed)',
+                        icon: Icons.mail_outline,
+                        readOnly: true,
+                      ),
+                      const SizedBox(height: 24),
+                      PrimaryButton(
+                        label: 'Save',
+                        isLoading: saving,
+                        onPressed: () {
+                          FocusScope.of(context).unfocus();
+                          cubit.save(name.text);
+                        },
+                      ),
+                    ],
+                  ),
+                ),
               ),
               const SizedBox(height: 16),
               OutlinedButton.icon(
@@ -161,7 +187,8 @@ class _ProfileForm extends StatelessWidget {
                 icon: const Icon(Icons.logout),
                 label: const Text('Sign out'),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.error,
+                  foregroundColor: colors.error,
+                  backgroundColor: colors.errorContainer.withValues(alpha: 0.5),
                 ),
               ),
             ],

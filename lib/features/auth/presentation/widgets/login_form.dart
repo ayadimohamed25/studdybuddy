@@ -48,7 +48,7 @@ class _LoginFormState extends State<LoginForm> {
         return AuthLayout(
           title: 'Welcome back',
           subtitle: 'Sign in to keep studying.',
-          children: [
+          body: [
             AutofillGroup(
               child: Column(
                 children: [
@@ -91,7 +91,8 @@ class _LoginFormState extends State<LoginForm> {
               isLoading: loading,
               onPressed: _submit,
             ),
-            const SizedBox(height: 16),
+          ],
+          footer: [
             Wrap(
               alignment: WrapAlignment.center,
               crossAxisAlignment: WrapCrossAlignment.center,

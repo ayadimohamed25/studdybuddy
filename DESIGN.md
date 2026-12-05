@@ -1,95 +1,103 @@
-# StudyBuddy Mobile App Design
+# StudyBuddy — Design system
 
-## Project and accessible screens
+Source: Stitch project **"StudyBuddy Student Productivity App"** (`projects/14598542196263794216`, mobile, light mode).
+Code: [`lib/core/theme/app_theme.dart`](lib/core/theme/app_theme.dart) implements these tokens. Widgets read colors and text styles from `Theme.of(context)`. Don't hardcode hex values in widgets.
 
-Project: **StudyBuddy Mobile App**
+Mood: calm and academic. Warm off-white canvas, deep teal actions, soft-shadowed white cards, no borders on cards or fields.
 
-The following nine screens are accessible in the Stitch project:
+## Color tokens
 
-1. Quiz Results & Review
-2. Login
-3. Quiz Preparation
-4. Subjects
-5. AI Quiz Generation
-6. Sign Up
-7. Subject Notes
-8. Quiz Question
-9. Forgot Password
+| Token | Hex | Use |
+|---|---|---|
+| `primary` | `#00655C` | Filled buttons, links, focus ring, progress |
+| `on-primary` | `#FFFFFF` | Text and icons on primary |
+| `primary-container` | `#0D8075` | Brand tile, avatar, accents, pressed primary |
+| `on-primary-container` | `#E0FFF9` | Text and icons on primary-container |
+| `primary-fixed` | `#95F3E5` | Light teal highlights |
+| `inverse-primary` | `#79D7C9` | Primary on dark surfaces |
+| `secondary` | `#4E5F78` | Secondary text, icons in fields, metadata |
+| `secondary-container` | `#CFE1FE` | Subtle info pills |
+| `on-secondary-container` | `#53647C` | Text on secondary-container |
+| `tertiary` (accent) | `#006743` | Success, correct answers |
+| `tertiary-container` | `#218159` | Success tiles |
+| `on-tertiary-container` | `#E3FFEC` | Text and icons on tertiary-container |
+| `background` / `surface` | `#F9F9F7` | Scaffold, app bar |
+| `surface-container-lowest` | `#FFFFFF` | Cards, dialogs, sheets |
+| `surface-container-low` | `#F4F4F2` | Text field fill, inset panels |
+| `surface-container` | `#EEEEEC` | Empty-state disc, neutral chips |
+| `surface-container-high` | `#E8E8E6` | Secondary (tonal) buttons |
+| `surface-container-highest` | `#E2E3E1` | Progress track |
+| `on-surface` | `#1A1C1B` | Headings and body text |
+| `on-surface-variant` | `#3E4947` | Long body text |
+| `outline` | `#6E7977` | Rare dividers |
+| `outline-variant` | `#BDC9C6` | Decorative lines only |
+| `error` | `#BA1A1A` | Errors, destructive actions, wrong answers |
+| `error-container` | `#FFDAD6` | Error banners and wrong-answer wash |
+| `on-error-container` | `#93000A` | Text on error-container |
+| `inverse-surface` | `#2F3130` | Snack bars |
 
-## Color palette
+Stitch overrides: primary `#0D8075`, secondary `#4A5B73`, tertiary `#2D8A61`, neutral `#FBFBF9`.
 
-The retrieved Stitch theme defines these color tokens:
+**Subject colors** come from the fixed 8-color palette in `SubjectRules` (F2 spec). In Stitch, a subject's color appears as a 6 px left stripe on its card and as a 14 % tint behind its icon.
 
-| Token | Color |
-| --- | --- |
-| Surface / background | `#f8f9ff` |
-| Surface dim | `#cbdbf5` |
-| Surface container low | `#eff4ff` |
-| Surface container | `#e5eeff` |
-| Surface container high | `#dce9ff` |
-| Surface container highest / variant | `#d3e4fe` |
-| Surface container lowest | `#ffffff` |
-| On surface / on background | `#0b1c30` |
-| On surface variant | `#434655` |
-| Primary | `#004ac6` |
-| Primary container | `#2563eb` |
-| On primary | `#ffffff` |
-| Secondary | `#565e74` |
-| Secondary container | `#dae2fd` |
-| Tertiary | `#0051b1` |
-| Tertiary container | `#0f69dc` |
-| Error | `#ba1a1a` |
-| Error container | `#ffdad6` |
-| Outline | `#737686` |
-| Outline variant | `#c3c6d7` |
-
-The Stitch design notes document these color overrides:
-
-| Override | Color |
-| --- | --- |
-| Primary | `#2563eb` |
-| Secondary | `#0f172a` |
-| Tertiary | `#3b82f6` |
-| Neutral | `#64748b` |
-
-The design notes also describe `#f8fafc` as the background/canvas color, `#ffffff` for cards and surfaces, `#e2e8f0` for dividers and outlines, `#10b981` for mastered/correct feedback, and `#ef4444` for incorrect/urgent feedback. These differ from some retrieved theme tokens (for example, the theme surface is `#f8f9ff`, and its error token is `#ba1a1a`); both sets are retained here as separately documented values rather than treating them as interchangeable.
+**Feedback colors (F3 quiz):** correct uses `tertiary` / `tertiary-container`, wrong uses `error` / `error-container`. Always pair the color with an icon and a text label, never color alone.
 
 ## Typography
 
-Inter is the documented font family for headlines, body text, and labels. The retrieved type scale spans:
+Fonts are bundled in `assets/google_fonts/` (OFL) and loaded with `google_fonts`. Runtime fetching is off.
 
-- Headlines: 18–36 px; mobile variants include 24 px and 28 px.
-- Body: 12–16 px.
-- Labels: 10–14 px.
+| Role | Font | Size / line height | Weight | Flutter style |
+|---|---|---|---|---|
+| Display | Plus Jakarta Sans | 34/42 (mobile 30/38), −0.02em | 700 | `displaySmall` |
+| Headline lg | Plus Jakarta Sans | 26/34, −0.015em | 600 | `headlineLarge` |
+| Headline md | Plus Jakarta Sans | 22/28, −0.01em | 600 | `headlineMedium` / `headlineSmall` |
+| Headline sm | Plus Jakarta Sans | 18/24 | 600 | `titleLarge` (app bar, card titles) |
+| Title | Plus Jakarta Sans | 16/22 | 600 | `titleMedium` |
+| Body lg | Plus Jakarta Sans | 16/24 | 400 | `bodyLarge` |
+| Body md | Plus Jakarta Sans | 14/22 | 400 | `bodyMedium` |
+| Body sm | Plus Jakarta Sans | 13/18 | 400 | `bodySmall` |
+| Label lg | Inter | 14/20, +0.01em | 600 | `labelLarge` (buttons) |
+| Label md | Inter | 12/16, +0.02em | 500 | `labelMedium` (metadata) |
+| Label sm | Inter | 11/14, +0.04em | 600 | `labelSmall` (pills, overlines) |
 
-The Stitch theme specifies headline weights of 600–700, body weight 400, and label weights 500–600. Line heights range from 14 px for the smallest labels to 44 px for the largest headline. Individual styles include their own line heights and, for some headings and labels, letter spacing.
+## Spacing
 
-## Spacing and responsive margins
+4 px base. Tokens: `xs` 4 · `sm` 8 · `md` 12 · `lg` 20 · `xl` 32. Screen margin 20 px (16 px minimum), gutter 16 px (12 px compact). Gap between list cards: 8–12 px. Focused content (auth, profile, quiz) is capped at 480 px wide.
 
-- Base spacing rhythm: 4 px.
-- Documented spacing steps: 4 px, 8 px, 16 px, 20 px, and 32 px.
-- Mobile margin and gutter: 16 px.
-- Tablet margin: 24 px; tablet gutter: 20 px.
-- Desktop margin: 40 px; desktop gutter: 24 px.
-- The design notes specify a maximum content width of 720 px for focused reading and quiz streams.
+## Shape and elevation
 
-## Cards, buttons, and controls
+| Element | Radius | Elevation |
+|---|---|---|
+| Buttons, text fields, small tiles, menus, snack bars | 12 px | none (filled button: elevation 1) |
+| Cards, dialogs, auth/profile panels, FAB | 16 px | soft shadow: `0 2 8 rgba(17,29,46,.06)` + `0 1 2 rgba(17,29,46,.02)` |
+| Bottom sheets | 24 px top corners | — |
+| Pills, avatars | full | — |
 
-- **Cards:** White surface, 16 px corner radius, 1 px `#e2e8f0` border, and 16 px internal padding. The notes specify subtle ambient shadow for default cards and stronger elevation for interactive/floating modules.
-- **Buttons:** Primary buttons use `#2563eb` fill and white text, an 8 px radius, and a 48 px minimum touch height. Secondary buttons use a white surface, 1 px `#e2e8f0` border, and `#0f172a` text. The notes describe red `#ef4444` for destructive actions.
-- **Inputs:** 48 px high, white background, 1 px `#e2e8f0` border, and 8 px radius. Focus uses `#2563eb` with a subtle outer ring; leading and trailing icons are 20 px and `#64748b`.
-- **Chips:** 32 px high and pill-shaped. Default chips use `#f1f5f9` with `#64748b` text; selected chips use `#2563eb` with white text.
-- **Checkboxes and radio controls:** 20 px controls. Checkboxes use a 4 px corner radius; checked controls use `#2563eb`. Radio selection uses a centered 8 px `#2563eb` disc.
-- **Quiz options:** Selecting an option uses a 2 px `#2563eb` border and `#eff6ff` wash; evaluated states use `#10b981` for correct and `#ef4444` for incorrect.
+## Components
 
-## Mobile-first layout guidelines
+- **Filled button (primary):** `primary` fill, white Inter 15/600 label, 48 px tall, 12 px radius, full width in forms. While loading it shows a spinner inside and is disabled.
+- **Tonal button (secondary):** `surface-container-high` fill, `on-surface` text, no border, 48 px. Destructive variant: `error` text on `error-container` at 50 %.
+- **Text button / link:** `primary` text, Inter 14/600, at least 48 × 48 px touch target.
+- **Text field:** filled `surface-container-low`, **no border** at rest, 12 px radius, 20 px leading icon in `secondary`, floating label. Focus shows a 2 px `primary` ring. Error shows a 1–2 px `error` ring plus the message under the field.
+- **Card:** white, 16 px radius, soft shadow, 16–20 px padding, the whole card is tappable (ink ripple).
+- **Subject card:** 6 px left stripe in the subject color, a 44 px tinted icon tile, the name in `titleLarge`, and a ⋮ menu (Rename / Delete).
+- **Note card:** title in `titleLarge`, a 2-line preview in `bodyMedium`/`secondary`, and a 🕒 "Edited …" row in `labelMedium`.
+- **Auth layout:** a centered brand mark (white 80 px disc with soft shadow around a 56 px `primary-container` tile with a school icon), a centered headline-lg title and `secondary` subtitle, the form in a white card, and links below the card.
+- **Empty state:** a 64 px `surface-container` disc with a `primary` icon, a `titleLarge` title, a `secondary` message and one primary button.
+- **Error state:** an icon, the message and a tonal **Retry** button.
+- **Snack bar:** floating, `inverse-surface`, 12 px radius.
 
-The project is marked as mobile and its accessible screens are mobile screens. The documented guidance calls for:
+## Navigation
 
-- A fluid layout adapting from mobile to tablet and wider desktop displays.
-- 16 px mobile outer margins, increasing to 24–40 px at wider sizes, with focused reading/quiz content constrained to 720 px.
-- 8–16 px gaps for related elements, with 32 px separation for larger sections.
-- Separate course and module list cards with 8 px vertical gaps to preserve distinct tap zones.
-- Clear, high-legibility hierarchy and predictable navigation to reduce cognitive load.
+A top app bar with a back arrow (no bottom navigation bar in v1). Primary creation actions use an extended FAB (`primary`, 16 px radius).
 
-Screen-specific layout measurements beyond the mobile designation and the shared design guidance are **unverified**.
+## Accessibility
+
+- Text contrast is at least 4.5:1. `primary` on white is 7.0:1 and `secondary` on `background` is 6.2:1, and `on-primary-container` on `primary-container` is 4.6:1.
+- Touch targets are at least 48 × 48 px. Icon-only buttons have tooltips.
+- Focus is always visible (the 2 px ring on fields, the default overlay on buttons).
+- Color is never the only signal (quiz answers also use ✓ / ✗ icons and text).
+
+## Stitch screens and scope
+
+The Stitch project also contains screens outside the v1 specs: Dashboard, Quizzes list, Add/Edit Quiz, Settings and Profile Setup. Some screens also carry decorations outside scope: streaks, mastery %, quotes, filter chips, tags, pins, attachments and quiz timers. **Don't build these.** Only the specs in `docs/specs/` define features. Use Stitch for look and feel only.
