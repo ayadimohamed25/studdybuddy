@@ -38,7 +38,22 @@ Mood: calm and academic. Warm off-white canvas, deep teal actions, soft-shadowed
 
 Stitch overrides: primary `#0D8075`, secondary `#4A5B73`, tertiary `#2D8A61`, neutral `#FBFBF9`.
 
-**Subject colors** come from the fixed 8-color palette in `SubjectRules` (F2 spec). In Stitch, a subject's color appears as a 6 px left stripe on its card and as a 14 % tint behind its icon.
+### Subject accents
+
+The fixed 8-color palette in `SubjectRules.palette` (F2 spec). The first four are the Stitch subject accents, and the last four were added in the same muted, warm tone. Every accent passes 3:1 against white, for the stripe, the icon and the white ✓ on a swatch.
+
+| Name | Accent | Contrast on white | 14 % tint on white (icon tile) |
+|---|---|---|---|
+| Sage | `#2D8A61` | 4.3:1 | `#E2EFE9` |
+| Terracotta | `#D96B43` | 3.4:1 | `#FAEAE5` |
+| Periwinkle | `#486581` | 6.1:1 | `#E5E9ED` |
+| Mustard | `#C07D1E` | 3.4:1 | `#F6EDDF` |
+| Teal | `#0D8075` | 4.8:1 | `#DDEDEC` |
+| Plum | `#8B5A8C` | 5.3:1 | `#EFE8EF` |
+| Rose | `#B5526A` | 4.8:1 | `#F5E7EA` |
+| Indigo | `#5B5FA8` | 5.8:1 | `#E8E9F3` |
+
+A subject's color appears as a 6 px left stripe on its card and as a 14 % tint behind its icon (`color.withValues(alpha: 0.14)`). Accents are for graphics only: Terracotta and Mustard are under 4.5:1, so never use an accent for body text. Subjects created with the earlier palette keep their stored color and display it unchanged.
 
 **Feedback colors (F3 quiz):** correct uses `tertiary` / `tertiary-container`, wrong uses `error` / `error-container`. Always pair the color with an icon and a text label, never color alone.
 

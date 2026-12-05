@@ -79,7 +79,8 @@ Search (F2.7 is Could), tags, rich text / markdown, attachments, reordering, arc
 
 ## 10. Open questions / decisions
 
-- **Decided 2026-12-04 — subject palette:** Blue `#2563EB`, Emerald `#059669`, Amber `#D97706`, Rose `#E11D48`, Violet `#7C3AED`, Cyan `#0891B2`, Orange `#EA580C`, Slate `#475569` (`SubjectRules.palette`).
+- ~~Decided 2026-12-04 — subject palette: Blue `#2563EB`, Emerald `#059669`, Amber `#D97706`, Rose `#E11D48`, Violet `#7C3AED`, Cyan `#0891B2`, Orange `#EA580C`, Slate `#475569`.~~ Replaced 2026-12-05.
+- **Decided 2026-12-05 — subject palette (DESIGN.md subject accents):** Sage `#2D8A61`, Terracotta `#D96B43`, Periwinkle `#486581`, Mustard `#C07D1E`, Teal `#0D8075`, Plum `#8B5A8C`, Rose `#B5526A`, Indigo `#5B5FA8` (`SubjectRules.palette`). Only new subjects are validated against it; existing subjects keep their stored `colorValue` (no migration).
 - **Decided 2026-12-04 — note count for AC5:** `SubjectsRepository.countNotes` + `CountSubjectNotes` use case added (a plain read, so it also works offline).
 - **Decided 2026-12-04 — offline writes:** create / update / delete / rename don't wait for the server, so queued offline writes return at once and show no error. Errors before the write is queued (signed out, validation) still show; a server rejection later is not shown.
 - **Decided 2026-12-04 — subject name on the notes page:** comes from `WatchSubjects` filtered by id (works on a direct link, follows a rename).

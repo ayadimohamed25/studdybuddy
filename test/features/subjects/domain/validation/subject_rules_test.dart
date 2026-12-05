@@ -22,6 +22,23 @@ void main() {
       expect(SubjectRules.palette, hasLength(8));
     });
 
+    test('the palette is the DESIGN.md subject accents', () {
+      expect(SubjectRules.palette, const [
+        0xFF2D8A61, // Sage
+        0xFFD96B43, // Terracotta
+        0xFF486581, // Periwinkle
+        0xFFC07D1E, // Mustard
+        0xFF0D8075, // Teal
+        0xFF8B5A8C, // Plum
+        0xFFB5526A, // Rose
+        0xFF5B5FA8, // Indigo
+      ]);
+    });
+
+    test('a retired color cannot be picked for a new subject', () {
+      expect(SubjectRules.color(0xFF2563EB), isNotNull); // old Blue
+    });
+
     test('accepts a palette color', () {
       expect(SubjectRules.color(SubjectRules.palette.last), isNull);
     });

@@ -115,14 +115,14 @@ class _SubjectFormSheetState extends State<SubjectFormSheet> {
 
 /// Screen-reader names, in the order of [SubjectRules.palette].
 const List<String> _colorNames = [
-  'Blue',
-  'Emerald',
-  'Amber',
+  'Sage',
+  'Terracotta',
+  'Periwinkle',
+  'Mustard',
+  'Teal',
+  'Plum',
   'Rose',
-  'Violet',
-  'Cyan',
-  'Orange',
-  'Slate',
+  'Indigo',
 ];
 
 class _ColorSwatch extends StatelessWidget {
